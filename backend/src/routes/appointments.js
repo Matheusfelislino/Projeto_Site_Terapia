@@ -11,11 +11,14 @@ router.use(authMiddleware);
 // GET /appointments - list all appointments (with optional date filter)
 router.get('/', (req, res) => {
   const { startDate, endDate } = req.query;
-  const patientId = req.query.patientId;
 
-  // Validate patientId format to prevent sensitive data leakage via query params
-  if (patientId && !UUID_RE.test(patientId)) {
-    return res.status(400).json({ error: 'Parâmetro inválido' });
+  // Validate and extract patientId — reject non-UUID values before any use
+  let patientId = null;
+  if (req.query.patientId !== undefined && req.query.patientId !== '') {
+    if (!UUID_RE.test(req.query.patientId)) {
+      return res.status(400).json({ error: 'Parâmetro inválido' });
+    }
+    patientId = req.query.patientId;
   }
 
   let appointments = db.get('appointments').value();

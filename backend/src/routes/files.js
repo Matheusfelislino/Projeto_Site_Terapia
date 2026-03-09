@@ -69,13 +69,17 @@ const upload = multer({
 
 // GET /files/:patientId - list files for patient
 router.get('/:patientId', (req, res) => {
-  const patient = db.get('patients').find({ id: req.params.patientId }).value();
+  // Inline UUID validation before any DB/filesystem access
+  const patientId = UUID_RE.test(req.params.patientId) ? req.params.patientId : null;
+  if (!patientId) return res.status(400).json({ error: 'ID de paciente inválido' });
+
+  const patient = db.get('patients').find({ id: patientId }).value();
   if (!patient) {
     return res.status(404).json({ error: 'Paciente não encontrado' });
   }
 
   const files = db.get('files')
-    .filter({ patientId: req.params.patientId })
+    .filter({ patientId })
     .sortBy('uploadedAt')
     .value()
     .reverse();
@@ -111,12 +115,17 @@ router.post('/:patientId/upload', upload.single('file'), (req, res) => {
 
 // GET /files/:patientId/download/:fileId - download file
 router.get('/:patientId/download/:fileId', (req, res) => {
-  const fileRecord = db.get('files').find({ id: req.params.fileId, patientId: req.params.patientId }).value();
+  // Inline UUID validation before any DB/filesystem access
+  const patientId = UUID_RE.test(req.params.patientId) ? req.params.patientId : null;
+  const fileId = UUID_RE.test(req.params.fileId) ? req.params.fileId : null;
+  if (!patientId || !fileId) return res.status(400).json({ error: 'ID inválido' });
+
+  const fileRecord = db.get('files').find({ id: fileId, patientId }).value();
   if (!fileRecord) {
     return res.status(404).json({ error: 'Arquivo não encontrado' });
   }
 
-  const filePath = path.join(uploadsDir, req.params.patientId, fileRecord.fileName);
+  const filePath = path.join(uploadsDir, patientId, fileRecord.fileName);
   if (!fs.existsSync(filePath)) {
     return res.status(404).json({ error: 'Arquivo não encontrado no servidor' });
   }
