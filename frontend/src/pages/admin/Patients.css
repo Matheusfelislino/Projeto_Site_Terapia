@@ -1,0 +1,85 @@
+.patients-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.patients-header h1 { font-size: 1.4rem; }
+
+.patients-search {
+  position: relative;
+  margin-bottom: 24px;
+}
+.patients-search__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+}
+.patients-search__input { padding-left: 42px !important; }
+
+.patients-empty {
+  text-align: center;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.patients-empty span { font-size: 3rem; }
+.patients-empty h3 { font-size: 1.1rem; color: var(--color-text); }
+.patients-empty p { font-size: 0.9rem; color: var(--color-text-light); }
+
+.patients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+}
+
+.patient-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+.patient-card:hover { box-shadow: var(--shadow-md); }
+
+.patient-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-sage), var(--color-lilac));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.patient-card__info { flex: 1; min-width: 0; }
+.patient-card__info h3 { font-size: 0.97rem; margin-bottom: 4px; font-family: var(--font-body); font-weight: 700; }
+.patient-card__info span { display: block; font-size: 0.83rem; color: var(--color-text-light); margin-bottom: 2px; }
+.patient-card__date { font-size: 0.75rem !important; color: var(--color-text-muted) !important; margin-top: 4px; }
+
+.patient-card__actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .patients-grid { grid-template-columns: 1fr; }
+  .patient-card { flex-direction: column; }
+  .patient-card__actions { width: 100%; }
+}
