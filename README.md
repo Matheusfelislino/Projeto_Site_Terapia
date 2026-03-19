@@ -6,20 +6,21 @@ Site institucional completo para empresa de Terapia Integrativa com **área púb
 ## 📸 Screenshots
 
 ### Área Pública — Home
-![Home](https://github.com/user-attachments/assets/a4770e0e-9b19-4575-a131-bcef8ff36085)
+![Home](assets/Home.png)
 
 ### Área Administrativa — Login
-![Login](https://github.com/user-attachments/assets/52bd9f4e-c068-45b9-98c7-35b2128475f6)
+![Login](assets/Login.png)
 
 ### Painel da Terapeuta — Dashboard
-![Dashboard](https://github.com/user-attachments/assets/a27f31de-9e8f-4ae4-9ef7-7c2332ce2f1a)
-
+![Dashboard](assets/Dashboard.png)
 ### Calendário de Atendimentos
-![Calendário](https://github.com/user-attachments/assets/72560f70-c5ad-4978-abee-4b2010c8efdf)
+![Calendário](assets/Calendario.png)
 
 ### Gestão de Pacientes
-![Pacientes](https://github.com/user-attachments/assets/751b9b32-238b-4ed7-807d-05cc0e0c4d23)
+![Pacientes]assets/GestaoPaciente.png)
 
+## Gestão de Arquivos
+![Arquivos](assets/GestaoArquivo.png)
 ---
 
 ## 🗂️ Estrutura do Projeto
